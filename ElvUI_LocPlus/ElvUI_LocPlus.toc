@@ -1,14 +1,23 @@
-﻿## Interface: 120100
+﻿## Interface: 11509, 20506, 50504, 120105
 ## Author: Benik
 ## Version: 3.02
-## Title: |cff1784d1ElvUI|r Location Plus
+## Title: |cff1784d1ElvUI|r Location Plus |cfd9b9b9bMidnight|r [AllowLoadGameType standard]
+## Title: |cff1784d1ElvUI|r Location Plus |cfd9b9b9bMists|r [AllowLoadGameType mists]
+## Title: |cff1784d1ElvUI|r Location Plus |cfd9b9b9bTBC|r [AllowLoadGameType tbc]
+## Title: |cff1784d1ElvUI|r Location Plus |cfd9b9b9bClassic|r [AllowLoadGameType vanilla]
 ## Notes: a plugin for ElvUI 15+, that adds location, coords, 2 Datatexts and a tooltip full of info.
 ## RequiredDeps: ElvUI
-## OptionalDeps: LibTourist-3.0
+## OptionalDeps: LibTourist-3.0 [AllowLoadGameType standard][ExcludeLoadGameType classic]
+## OptionalDeps: LibTouristClassic-1.0 [AllowLoadGameType mists]
+## OptionalDeps: LibTouristClassicBCA [AllowLoadGameType tbc]
+## OptionalDeps: LibTouristClassicEra [AllowLoadGameType vanilla]
 ## DefaultState: Enabled
-## IconTexture: Interface\ICONS\INV_Misc_Map02
+## IconTexture: Interface\AddOns\ElvUI_LocPlus\media\inv_misc_map02
 ## X-Wago-ID: ZKbeyR61
 
-libs\load_libs.xml
+libs\load_libs.xml [AllowLoadGameType standard][ExcludeLoadGameType classic]
+libs\load_libs_mists.xml [AllowLoadGameType mists]
+libs\load_libs_tbc.xml [AllowLoadGameType tbc]
+libs\load_libs_classic.xml [AllowLoadGameType vanilla]
 locales\load_locales.xml
 init.xml

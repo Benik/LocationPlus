@@ -1,6 +1,6 @@
 --[[
 Name: LibTourist-3.0
-Revision: $Rev: 346 $
+Revision: $Rev: 348 $
 Author(s): Odica (owner), originally created by ckknight and Arrowmaster
 Documentation: https://www.wowace.com/projects/libtourist-3-0/pages/api-reference
 SVN: svn://svn.wowace.com/wow/libtourist-3-0/mainline/trunk
@@ -9,7 +9,7 @@ License: MIT
 ]]
 
 local MAJOR_VERSION = "LibTourist-3.0"
-local MINOR_VERSION = 90000 + tonumber(("$Revision: 346 $"):match("(%d+)"))
+local MINOR_VERSION = 90000 + tonumber(("$Revision: 348 $"):match("(%d+)"))
 
 if not LibStub then error(MAJOR_VERSION .. " requires LibStub") end
 local C_Map = C_Map
@@ -2117,8 +2117,10 @@ local MapIdLookupTable = {
 	[2505] = "Gulf of Memory",	-- "Delve_GulfOfMemory_A",
 	[2506] = "Shadowguard Point",
 	[2507] = "Torment's Rise",		-- "Delve_TormentsRise_A",
+    [2509] = "Vaults of Atal'Utek",
 	[2510] = "The Grudge Pit",
 	[2511] = "Magisters' Terrace",
+    [2512] = "The Coiled Isle",
 	[2513] = "Den of Nalorakk",
 	[2514] = "Den of Nalorakk",
 	[2515] = "Magister's Terrace",
@@ -2171,10 +2173,19 @@ local MapIdLookupTable = {
 	[2583] = "Wit'Kalar Crypt",
 	[2584] = "Revantusk Sedge",
 	[2585] = "Zul'Aman",
+    [2588] = "Altar of Fangs",
+    [2589] = "Altar of Fangs",
+    [2590] = "Altar of Fangs",
 	[2594] = "Eversong Woods",
 	[2598] = "Ritual Site",
 	[2599] = "Val",
 	[2600] = "Naigtal",
+    [2606] = "The Venomous Abyss",
+    [2607] = "The Venomous Abyss",
+    [2608] = "The Venomous Abyss",
+    [2609] = "The Venomous Abyss",
+    [2610] = "The Venomous Abyss",
+    [2613] = "The Underbelly",
 	[2617] = "Void Acropolis",
 	[2618] = "Void Acropolis",
 	[2619] = "Void Acropolis",
@@ -2182,8 +2193,23 @@ local MapIdLookupTable = {
 	[2621] = "Forgotten Depths",
 	[2622] = "Val",
 	[2623] = "Naigtal",
+    [2632] = "The Tidebound Grotto",
+    [2633] = "The Ring of Glory",
+    [2634] = "Venomfall Deeps",
+    [2635] = "Gnarldor Isle",
+    [2636] = "Vault of Restless Bones",
+    [2637] = "Ruuk'Jar's Clutch",
+    [2638] = "Profaned Mausoleum",
+    [2639] = "Crypt of the Denied",
+    [2640] = "Infested Tomb",
+    [2641] = "Crypt of the Lost Warrior",
+    [2642] = "Tomb of the Lost Priest",
+    [2643] = "Crypt of the Lost Mason",
+    [2644] = "Crypt of the Disgraced",
+    [2645] = "Kin's Rest",
 	[2646] = "Vilaldoun",
 	[2649] = "The Lycaneum",
+    [2668] = "The Great Sea",	
 }
 
 
@@ -5572,7 +5598,9 @@ do
 	transports["VAL_VOIDSTORM_PORTAL"] = string.format(X_Y_PORTAL, BZ["Val"], BZ["Voidstorm"])
 	transports["VOIDSTORM_NAIGTAL_PORTAL"] = string.format(X_Y_PORTAL, BZ["Voidstorm"], BZ["Naigtal"])
 	transports["NAIGTAL_VOIDSTORM_PORTAL"] = string.format(X_Y_PORTAL, BZ["Naigtal"], BZ["Voidstorm"])
-
+	-- 12.1.0
+	transports["SILVERMOON_COILEDISLE_PORTAL"] = string.format(X_Y_PORTAL, BZ["Silvermoon City"], BZ["The Coiled Isle"])
+	transports["COILEDISLE_SILVERMOON_PORTAL"] = string.format(X_Y_PORTAL, BZ["The Coiled Isle"], BZ["Silvermoon City"])
 	
 	
 	local zones = {}
@@ -7680,6 +7708,23 @@ do
 		},
 		type = "Portal",
 	}
+	
+	zones[transports["SILVERMOON_COILEDISLE_PORTAL"]] = {
+		paths = {
+			[BZ["The Coiled Isle"]] = true,
+		},
+		type = "Portal",
+	}
+	
+	zones[transports["COILEDISLE_SILVERMOON_PORTAL"]] = {
+		paths = {
+			[BZ["Silvermoon City"]] = true,
+		},
+		type = "Portal",
+	}
+		
+	
+	
 	
 	
 	
@@ -12118,6 +12163,7 @@ do
 			[transports["SILVERMOON_HARANDAR_PORTAL"]] = true,
 			[transports["SILVERMOON_VOIDSTORM_PORTAL"]] = true,
 			[transports["SILVERMOON_QUELDANAS_FLIGHTPATH"]] = true,
+			[transports["SILVERMOON_COILEDISLE_PORTAL"]] = true,
 			[BZ["Eversong Woods"]] = true,
 			[BZ["Murder Row"]] = true,
 		},
@@ -12294,6 +12340,50 @@ do
 		expansion = Midnight,
 	}	
 
+
+	-- Patch 12.1.0
+	zones[BZ["The Coiled Isle"]] = {
+		low = 90,
+		high = 90,
+		instances = {
+			[BZ["Gnarldor Isle"]] = true,
+			[BZ["The Ring of Glory"]] = true,
+			[BZ["Torment's Rise"]] = true,
+		},
+		paths = {
+			[transports["COILEDISLE_SILVERMOON_PORTAL"]] = true,
+			[BZ["Vaults of Atal'Utek"]] = true,
+			[BZ["Gnarldor Isle"]] = true,
+			[BZ["The Ring of Glory"]] = true,
+			[BZ["Torment's Rise"]] = true,
+		},
+		flightnodes = {
+			[3168] = true,   -- Tokka's Landing, The Coiled Isle (Neutral)
+		},
+		continent = Quel_Thalas,
+		expansion = Midnight,
+	}	
+
+	zones[BZ["Vaults of Atal'Utek"]] = {
+		low = 90,
+		high = 90,
+		instances = {
+			[BZ["The Venomous Abyss"]] = true,
+			[BZ["Altar of Fangs"]] = true,
+		},
+		paths = {
+			[BZ["The Coiled Isle"]] = true,
+			[BZ["The Venomous Abyss"]] = true,
+			[BZ["Altar of Fangs"]] = true,
+		},
+		flightnodes = {
+			[3288] = true,   -- Amani Foothold, Vaults of Atal'Utek (Neutral)
+		},
+		continent = Quel_Thalas,
+		expansion = Midnight,
+	}
+	
+	
 
 	-- Housing Areas
 	
@@ -14161,6 +14251,18 @@ do
 	}
 
 
+	zones[BZ["Altar of Fangs"]] = {
+		low = 80,
+		high = 90,
+		continent = Quel_Thalas,
+		expansion = Midnight,
+		paths = BZ["Vaults of Atal'Utek"],
+		groupSize = 5,
+		type = "Instance",
+		entrancePortal = { BZ["Vaults of Atal'Utek"], 47.2, 67.6 },
+	}
+
+
 	-- ==================RAIDS=====================
 	
 	-- Classic Raids --
@@ -14853,7 +14955,7 @@ do
 		expansion = Midnight,
 		groupSize = 25,
 		type = "Instance",
-		--entrancePortal = { BZ["Isle of Quel'Danas"], 41.8, 21.0 },
+		entrancePortal = { BZ["Isle of Quel'Danas"], 52.6, 87.5 },
 	}	
 	
 	-- 16531
@@ -14866,7 +14968,7 @@ do
 		groupMinSize = 10,
 		groupMaxSize = 30,
 		type = "Instance",
-		--entrancePortal = { BZ["Harandar"], 41.8, 21.0 },
+		entrancePortal = { BZ["Harandar"], 61.7, 62.3 },
 	}		
 	
 	-- 16531
@@ -14879,10 +14981,21 @@ do
 		groupMinSize = 10,
 		groupMaxSize = 30,
 		type = "Instance",
-		--entrancePortal = { BZ["Voidstorm"], 41.8, 21.0 },
+		entrancePortal = { BZ["Voidstorm"], 45.4, 64.0 },
 	}	
 	
-	
+	-- 16915
+	zones[BZ["The Venomous Abyss"]] = {
+		low = 90,
+		high = 90,
+		continent = Quel_Thalas,
+		expansion = Midnight,
+		paths = BZ["Vaults of Atal'Utek"],
+		groupMinSize = 10,
+		groupMaxSize = 30,
+		type = "Instance",
+		entrancePortal = { BZ["Vaults of Atal'Utek"], 47.2, 21.7 },
+	}	
 	
 	
 	-- ==============BATTLEGROUNDS================
@@ -15491,6 +15604,46 @@ do
 		type = "Delve",
 		entrancePortal = { BZ["Zul'Aman"], 25.2, 84.6 },
 	}
+	
+	-- 16980
+	zones[BZ["Gnarldor Isle"]] = {
+		low = 80,
+		high = 90,
+		continent = Quel_Thalas,
+		expansion = Midnight,
+		paths = BZ["The Coiled Isle"],
+		groupMinSize = 1,
+		groupMaxSize = 5,
+		type = "Delve",
+		entrancePortal = { BZ["The Coiled Isle"], 64.6, 78.0 },
+	}	
+	
+	-- 16981
+	zones[BZ["The Ring of Glory"]] = {
+		low = 80,
+		high = 90,
+		continent = Quel_Thalas,
+		expansion = Midnight,
+		paths = BZ["The Coiled Isle"],
+		groupMinSize = 1,
+		groupMaxSize = 5,
+		type = "Delve",
+		entrancePortal = { BZ["The Coiled Isle"], 71.1, 56.8 },
+	}
+
+	-- 16596
+	zones[BZ["Torment's Rise"]] = {
+		low = 80,
+		high = 90,
+		continent = Quel_Thalas,
+		expansion = Midnight,
+		paths = BZ["The Coiled Isle"],
+		groupMinSize = 1,
+		groupMaxSize = 5,
+		type = "Delve",
+		entrancePortal = { BZ["The Coiled Isle"], 52.1, 30.8 },
+	}
+
 	
 	
 	-- ==============COMPLEXES================
