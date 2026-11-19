@@ -1,7 +1,8 @@
-﻿## Interface: 11509, 20506, 50504, 120105
+﻿## Interface: 11509, 16001, 20506, 50504, 120105
 ## Author: Benik
 ## Version: 3.02
 ## Title: |cff1784d1ElvUI|r Location Plus |cfd9b9b9bMidnight|r [AllowLoadGameType standard]
+## Title: |cff1784d1ElvUI|r Location Plus |cfd9b9b9bForever|r [AllowLoadGameType camelot][ExcludeLoadGameType standard, classic]
 ## Title: |cff1784d1ElvUI|r Location Plus |cfd9b9b9bMists|r [AllowLoadGameType mists]
 ## Title: |cff1784d1ElvUI|r Location Plus |cfd9b9b9bTBC|r [AllowLoadGameType tbc]
 ## Title: |cff1784d1ElvUI|r Location Plus |cfd9b9b9bClassic|r [AllowLoadGameType vanilla]
@@ -16,6 +17,7 @@
 ## X-Wago-ID: ZKbeyR61
 
 libs\load_libs.xml [AllowLoadGameType standard][ExcludeLoadGameType classic]
+libs\load_libs_forever.xml [AllowLoadGameType camelot][ExcludeLoadGameType standard, classic]
 libs\load_libs_mists.xml [AllowLoadGameType mists]
 libs\load_libs_tbc.xml [AllowLoadGameType tbc]
 libs\load_libs_classic.xml [AllowLoadGameType vanilla]

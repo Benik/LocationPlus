@@ -1,0 +1,8 @@
+## Interface: 16001
+## LoadOnDemand: 1
+## Title: Lib: TouristClassicForever
+## Notes: A library to provide information about zones and instances.
+## Author: Odica
+## X-Category: Library
+
+lib.xml

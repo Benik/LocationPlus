@@ -1,7 +1,7 @@
 local E, L, V, P, G = unpack(ElvUI)
 local LP = E:GetModule('LocationPlus')
 
-local Tourist = E.Retail and LibStub('LibTourist-3.0') or E.Mists and LibStub('LibTouristClassic-1.0') or E.Classic and LibStub('LibTouristClassicEra') or E.TBC and LibStub('LibTouristClassicBCA')
+local Tourist = E.Retail and LibStub('LibTourist-3.0') or E.Mists and LibStub('LibTouristClassic-1.0') or E.Classic and LibStub('LibTouristClassicEra') or E.Forever and LibStub('LibTouristClassicForever')or E.TBC and LibStub('LibTouristClassicBCA')
 
 local format, tonumber, pairs = string.format, tonumber, pairs
 
@@ -170,7 +170,7 @@ local raidLabel = C.green .. RAID .. "|r"
 local delveLabel = E.Retail and C.purple .. DELVE_LABEL .. "|r"
 
 local function PvPorRaidFilter(zone)
-	if not E.Classic and (Tourist:IsArena(zone) or Tourist:IsBattleground(zone)) then
+	if not (E.Classic or E.Forever) and (Tourist:IsArena(zone) or Tourist:IsBattleground(zone)) then
 		if E.db.locplus.tthidepvp then return nil end
 		return pvpLabel
 	end
@@ -490,7 +490,7 @@ function LP:UpdateTooltip()
 	end
 
 	-- Instances in the zone
-	if E.db.locplus.ttinst and Tourist:DoesZoneHaveInstances(zoneText) and not E.Classic then
+	if E.db.locplus.ttinst and Tourist:DoesZoneHaveInstances(zoneText) and not (E.Classic or E.Forever) then
 		GameTooltip:AddLine(" ")
 		GameTooltip:AddLine(currentPosition .. DUNGEONS .. " :", selectioncolor)
 
